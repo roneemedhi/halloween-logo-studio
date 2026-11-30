@@ -2,7 +2,8 @@
 
 > **AI-powered seasonal brand identity and custom logo generation studio.**
 
-🔗 **Live Portfolio & Sandboxes:** [productbyronee.me](https://productbyronee.me)
+🚀 **Live Interactive Demo:** [Launch App](https://halloween-logo-studi-8sn0.bolt.host/)  
+🌐 **Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
 
 ## Overview
 **Halloween Logo Studio** is a consumer-facing micro-SaaS prototype enabling creators, startups, and social brands to generate themed seasonal brand marks and visual assets through guided style controls.
