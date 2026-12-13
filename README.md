@@ -1,18 +1,23 @@
 # Halloween Logo Studio
 
-> **AI-powered seasonal brand identity and custom logo generation studio.**
+> Generate playful seasonal logo concepts and Halloween brand ideas in an interactive studio.
 
 🚀 **Live Interactive Demo:** [Launch App](https://halloween-logo-studi-8sn0.bolt.host/)  
 🌐 **Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
 
+---
+
 ## Overview
-**Halloween Logo Studio** is a consumer-facing micro-SaaS prototype enabling creators, startups, and social brands to generate themed seasonal brand marks and visual assets through guided style controls.
+
+**Halloween Logo Studio** is an interactive web application designed to support the workflow described above.
 
 ## Key Capabilities
-- **Guided Style & Theme Controls:** Simplifies prompt complexity into intuitive visual presets.
-- **Instant Brand Asset Preview:** Tests seasonal logo variants across dark/light backgrounds and social avatars.
-- **Micro-SaaS Product Loop:** Built to test rapid creative workflows and viral seasonal sharing.
+
+- **Focused Workflow:** Generate playful Halloween logo concepts.
+- **Useful Decisions:** Explore seasonal visual directions and brand ideas.
+- **Practical Outcomes:** Create shareable creative assets in an interactive studio.
 
 ## Tech Stack
-- **Frontend:** TypeScript, React, Tailwind CSS
-- **Architecture:** Rapid AI-native 0→1 prototype built by **Ronee Medhi**  ([LinkedIn](https://www.linkedin.com/in/roneemedhi))
+
+- **Frontend:** React, TypeScript, Tailwind CSS, Vite
+- **Architecture:** Rapid AI-native 0→1 prototype built by **Ronee Medhi**
