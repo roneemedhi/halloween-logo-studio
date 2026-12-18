@@ -2,7 +2,7 @@
 
 > Generate playful seasonal logo concepts and Halloween brand ideas in an interactive studio.
 
-🚀 **Live Interactive Demo:** [Launch App](https://halloween-logo-studi-8sn0.bolt.host/)  
+🚀 **Live Interactive Demo:** [Launch App](https://halloweenlogo.productbyronee.me)  
 🌐 **Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
 
 ---
