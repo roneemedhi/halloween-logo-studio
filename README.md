@@ -2,22 +2,42 @@
 
 > Generate playful seasonal logo concepts and Halloween brand ideas in an interactive studio.
 
+Seasonal campaign ideas need a fast first draft. This studio generates playful Halloween logo concepts so a visual direction can be explored in minutes.
+
 🚀 **Live Interactive Demo:** [Launch App](https://halloweenlogo.productbyronee.me)  
 🌐 **Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
 
----
+![Halloween Logo Studio live demo home screen](docs/preview-desktop.jpg)
 
 ## Overview
 
-**Halloween Logo Studio** is an interactive web application designed to support the workflow described above.
+An interactive web studio for creating seasonal logo concepts and exploring Halloween brand directions.
+
+## Who it is for
+
+Creators, marketers and small businesses preparing seasonal campaigns or events.
 
 ## Key Capabilities
 
-- **Focused Workflow:** Generate playful Halloween logo concepts.
-- **Useful Decisions:** Explore seasonal visual directions and brand ideas.
-- **Practical Outcomes:** Create shareable creative assets in an interactive studio.
+- Generate playful Halloween logo concepts.
+- Explore seasonal visual directions and brand ideas.
+- Create shareable creative assets in an interactive studio.
 
 ## Tech Stack
 
-- **Frontend:** React, TypeScript, Tailwind CSS, Vite
-- **Architecture:** Rapid AI-native 0→1 prototype built by **Ronee Medhi**
+React, TypeScript, Tailwind CSS and Vite.
+
+## Quickstart
+
+```bash
+npm install
+npm run dev
+```
+
+## Contributing
+
+Issues and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first, keep changes focused, and describe how you tested them. Never commit secrets, API keys or personal information.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).
