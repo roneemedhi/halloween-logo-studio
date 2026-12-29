@@ -9,6 +9,8 @@ Seasonal campaign ideas need a fast first draft. This studio generates playful H
 
 ![Halloween Logo Studio live demo home screen](docs/preview-desktop.jpg)
 
+![Phone preview](docs/preview-phone.jpg)
+
 ## Overview
 
 An interactive web studio for creating seasonal logo concepts and exploring Halloween brand directions.
