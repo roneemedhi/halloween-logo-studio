@@ -49,7 +49,7 @@ export default function LogoStudio({ activeTheme, onThemeChange }: Props) {
       </div>
 
       {/* Canvas viewport */}
-      <div className="relative overflow-hidden rounded-xl border border-white/10 bg-[radial-gradient(circle_at_center,rgba(40,40,50,0.7),rgba(10,10,11,0.95))]">
+      <div className="canvas-stage relative overflow-hidden rounded-xl border border-white/10 bg-[radial-gradient(circle_at_center,rgba(40,40,50,0.7),rgba(10,10,11,0.95))]">
         {/* checkerboard floor for context */}
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.07]"
@@ -79,7 +79,7 @@ export default function LogoStudio({ activeTheme, onThemeChange }: Props) {
             </span>
           )}
         </div>
-        <div className="absolute bottom-3 right-3 font-mono text-[10px] text-gray-600">
+        <div className="absolute bottom-3 right-3 rounded-md bg-ink-900/80 px-2 py-1 font-mono text-[11px] text-gray-600">
           200×200 · SVG · vector
         </div>
       </div>
@@ -110,6 +110,7 @@ export default function LogoStudio({ activeTheme, onThemeChange }: Props) {
               <button
                 key={id}
                 onClick={() => toggle(id)}
+                aria-pressed={active}
                 className={`group relative flex flex-col gap-2 rounded-xl border p-3 text-left transition-all duration-200 ${
                   active
                     ? 'border-neon-500/60 bg-neon-500/10 shadow-glow'

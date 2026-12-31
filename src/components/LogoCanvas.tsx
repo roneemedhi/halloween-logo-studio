@@ -165,6 +165,7 @@ function LogoCanvasImpl({ theme, className = '' }: LogoCanvasProps) {
             fontFamily="Space Grotesk, sans-serif"
             fontWeight="700"
             fontSize="120"
+            aria-hidden="true"
             fill="rgba(168,85,247,0.25)"
             style={{ filter: 'blur(8px)' }}
           >

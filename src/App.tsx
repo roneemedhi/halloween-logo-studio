@@ -6,6 +6,7 @@ import SubmissionFormPanel from '@/components/SubmissionFormPanel';
 import RubricScorer from '@/components/RubricScorer';
 import SubmitModal from '@/components/SubmitModal';
 import { usePersistentState } from '@/hooks';
+import { clampScore, compositeScore, sanitizeForm, sanitizeScores } from '@/logic.js';
 import {
   DEFAULT_FORM,
   DEFAULT_SCORES,
@@ -28,23 +29,24 @@ function App() {
   const patchForm = (patch: Partial<SubmissionForm>) =>
     setState((s) => ({ ...s, form: { ...s.form, ...patch } }));
 
+  const scores = sanitizeScores(state.scores);
+  const form = sanitizeForm(state.form, DEFAULT_FORM);
   const patchScores = (patch: Partial<RubricScores>) =>
-    setState((s) => ({ ...s, scores: { ...s.scores, ...patch } }));
+    setState((s) => ({ ...s, scores: sanitizeScores({ ...sanitizeScores(s.scores),
+      ...Object.fromEntries(Object.entries(patch).map(([k, v]) => [k, clampScore(v)])) }) }));
 
   const setTheme = (t: ThemeVariant | null) =>
     setState((s) => ({ ...s, activeTheme: t }));
 
-  const total = Math.round(
-    (state.scores.execution + state.scores.creativity + state.scores.polish + state.scores.social) / 4,
-  );
+  const total = compositeScore(scores);
 
   const complianceQuick = useMemo(() => {
     return [
-      state.form.projectTitle.trim().length > 0,
-      (() => { try { return !!state.form.projectUrl && !!new URL(state.form.projectUrl); } catch { return false; } })(),
-      state.form.description.length > 0 && state.form.description.length <= 500,
+      form.projectTitle.trim().length > 0,
+      (() => { try { return !!form.projectUrl && !!new URL(form.projectUrl); } catch { return false; } })(),
+      form.description.length > 0 && form.description.length <= 500,
       state.activeTheme !== null,
-      !!state.form.coverImagePreview,
+      !!form.coverImagePreview,
     ];
   }, [state]);
 
@@ -84,7 +86,7 @@ function App() {
         </div>
 
         {/* main grid */}
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] xl:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+        <div className="grid items-stretch gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] xl:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
           {/* LEFT PANEL */}
           <div className="flex flex-col gap-6">
             <LogoStudio activeTheme={state.activeTheme} onThemeChange={setTheme} />
@@ -92,8 +94,8 @@ function App() {
 
           {/* RIGHT PANEL */}
           <div className="flex flex-col gap-6">
-            <SubmissionFormPanel form={state.form} onChange={patchForm} />
-            <RubricScorer scores={state.scores} onChange={patchScores} />
+            <SubmissionFormPanel form={form} onChange={patchForm} />
+            <RubricScorer scores={scores} onChange={patchScores} />
           </div>
         </div>
 
@@ -132,8 +134,8 @@ function App() {
       <SubmitModal
         open={submitOpen}
         onClose={() => setSubmitOpen(false)}
-        form={state.form}
-        scores={state.scores}
+        form={form}
+        scores={scores}
         activeTheme={state.activeTheme}
       />
     </div>

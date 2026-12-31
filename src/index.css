@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -123,3 +121,88 @@ input[type="range"].rubric-slider::-moz-range-thumb {
   .print-area { position: absolute; inset: 0; padding: 32px; }
   .no-print { display: none !important; }
 }
+
+/* Batch 4 UI/UX and theme audit: alignment, targets, focus, motion. */
+html, body { overflow-x: clip; max-width: 100%; }
+img, svg, video { max-width: 100%; }
+button, input, select, textarea, [role="button"] { min-height: 48px; }
+button { min-width: 48px; }
+input[type="range"] { min-height: 48px; }
+footer a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 8px; }
+:focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
+[data-theme="dark"] :focus-visible { outline-color: #fcd34d; }
+.theme-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-width: 48px; min-height: 48px; padding: 0 14px; border-radius: 12px; font-size: 14px;
+  font-weight: 600; cursor: pointer; border: 2px solid currentColor; background: transparent; color: inherit; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Dark theme (original design) AA fixes. */
+.text-gray-400, .label-base { color: #c9d1dd; }
+.text-gray-500 { color: #aeb6c2; }
+.text-gray-600 { color: #9aa3b2; }
+.btn-primary { background-color: #7e22ce; color: #ffffff; }
+.btn-primary:hover { background-color: #6b21a8; }
+.btn-amber { background-color: #c2410c; color: #ffffff; }
+.btn-amber:hover { background-color: #9a3412; }
+.border-white\/5 { border-color: rgba(255,255,255,0.34); }
+.border-white\/10 { border-color: rgba(255,255,255,0.44); }
+.border-white\/15 { border-color: rgba(255,255,255,0.52); }
+.border-white\/20 { border-color: rgba(255,255,255,0.60); }
+.input-base::placeholder { color: #aeb6c2; }
+input[type="range"].rubric-slider::-webkit-slider-thumb { width: 26px; height: 26px; }
+input[type="range"].rubric-slider::-moz-range-thumb { width: 26px; height: 26px; }
+.theme-toggle { color: #f3efff; background: #1a1a1d; border-color: #c084fc; }
+/* Light theme: same layout and structure, AA semantic overrides. */
+[data-theme="light"] body { background-color: #f7f3ff; color: #1c1530;
+  background-image: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(126,34,206,0.14), transparent 60%); }
+[data-theme="light"] .panel { background-color: #ffffff; border-color: #7c6aae; }
+[data-theme="light"] .panel-tight { background-color: #f3efff; border-color: #7c6aae; }
+[data-theme="light"] .text-white { color: #1c1530; }
+[data-theme="light"] .btn-primary, [data-theme="light"] .btn-amber { color: #ffffff; }
+[data-theme="light"] .text-gray-100, [data-theme="light"] .text-gray-200,
+[data-theme="light"] .text-gray-300 { color: #2e2750; }
+[data-theme="light"] .text-gray-400, [data-theme="light"] .label-base { color: #433a66; }
+[data-theme="light"] .text-gray-500 { color: #4b4270; }
+[data-theme="light"] .text-gray-600 { color: #554a7a; }
+[data-theme="light"] .text-neon-300, [data-theme="light"] .text-neon-400 { color: #6b21a8; }
+[data-theme="light"] .text-spook-green { color: #166534; }
+[data-theme="light"] .text-spook-amber { color: #92400e; }
+[data-theme="light"] .text-spook-orange { color: #9a3412; }
+[data-theme="light"] .text-red-300, [data-theme="light"] .text-red-400 { color: #b91c1c; }
+[data-theme="light"] .bg-ink-900, [data-theme="light"] .bg-ink-900\/60,
+[data-theme="light"] .bg-ink-900\/80, [data-theme="light"] .bg-ink-700\/50,
+[data-theme="light"] .bg-ink-700\/60, [data-theme="light"] .bg-ink-700\/80,
+[data-theme="light"] .bg-ink-600\/60 { background-color: #efe9ff; }
+[data-theme="light"] .bg-ink-900\/85 { background-color: rgba(255,255,255,0.94); }
+[data-theme="light"] .bg-ink-800\/80 { background-color: #ffffff; }
+[data-theme="light"] .bg-white\/5, [data-theme="light"] .bg-white\/10 { background-color: #ede9fe; }
+[data-theme="light"] .bg-neon-500\/10, [data-theme="light"] .bg-neon-500\/15,
+[data-theme="light"] .bg-neon-500\/20 { background-color: #ede9fe; }
+[data-theme="light"] .border-white\/5, [data-theme="light"] .border-white\/10,
+[data-theme="light"] .border-white\/15, [data-theme="light"] .border-white\/20 { border-color: #7c6aae; }
+[data-theme="light"] .from-ink-800 { --tw-gradient-from: #ffffff var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(255 255 255 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+[data-theme="light"] .via-ink-700 { --tw-gradient-to: rgb(237 233 254 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), #ede9fe var(--tw-gradient-via-position), var(--tw-gradient-to); }
+[data-theme="light"] .to-ink-800 { --tw-gradient-to: #ffffff var(--tw-gradient-to-position); }
+[data-theme="light"] .btn-ghost { background-color: #ede9fe; color: #2e2750; border-color: #7c6aae; }
+[data-theme="light"] .input-base { background-color: #ffffff; color: #1c1530; border-color: #7c6aae; }
+[data-theme="light"] .input-base::placeholder { color: #554a7a; }
+[data-theme="light"] .theme-toggle { color: #2e2750; background: #ffffff; border-color: #6b21a8; }
+/* The logo canvas stage stays a dark artwork backdrop in both themes. */
+[data-theme="light"] .canvas-stage .text-gray-600 { color: #cbd5e1; }
+[data-theme="light"] .canvas-stage .text-gray-400 { color: #e2e8f0; }
+[data-theme="light"] .canvas-stage .text-neon-300 { color: #d8b4fe; }
+[data-theme="light"] .canvas-stage .bg-ink-700\/80 { background-color: rgba(26,26,29,0.9); }
+[data-theme="light"] .canvas-stage .bg-neon-500\/15 { background-color: rgba(126,34,206,0.35); }
+@media (max-width: 640px) { .theme-toggle span { display: none; } .theme-toggle { padding: 0 10px; } }
+
+.text-neon-500\/60 { color: #d8b4fe; }
+[data-theme="light"] .text-neon-500\/60 { color: #6b21a8; }
+[data-theme="light"] .canvas-stage .bg-ink-900\/80 { background-color: rgba(10,10,11,0.88); }
+
+input[type="range"].rubric-slider { height: 48px; background-size: 100% 8px; background-repeat: no-repeat; background-position: center; }

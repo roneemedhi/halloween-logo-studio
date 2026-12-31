@@ -25,6 +25,15 @@ Creators, marketers and small businesses preparing seasonal campaigns or events.
 - Explore seasonal visual directions and brand ideas.
 - Create shareable creative assets in an interactive studio.
 
+## Accessibility and themes
+
+Light and dark themes both meet WCAG AA for text, with a pre-paint external
+theme script (saved choice first, then system preference) and a theme toggle
+in the header. Controls are at least 48px, focus is visible, reduced motion
+is respected, and layout is checked from 320px to 2560px with no horizontal
+overflow or overlapping text. Rubric scores are limited to 0 to 100 after first limiting typed values to 0 to 1,000,000, with a plain-English note when a value is limited. No interactive 3D walkthrough was
+added, because this app does not need spatial exploration to be understood.
+
 ## Tech Stack
 
 React, TypeScript, Tailwind CSS and Vite.
