@@ -1,5 +1,7 @@
 import { Trophy, Gauge, Palette, Eye, Share2 } from 'lucide-react';
+import { useState } from 'react';
 import type { RubricScores } from '@/types';
+import { clampScore, compositeScore } from '@/logic.js';
 
 interface Props {
   scores: RubricScores;
@@ -27,14 +29,21 @@ function band(score: number) {
 }
 
 export default function RubricScorer({ scores, onChange }: Props) {
-  const total = Math.round(
-    (scores.execution + scores.creativity + scores.polish + scores.social) / 4,
-  );
+  const [note, setNote] = useState('');
+  const total = compositeScore(scores);
+  const setScore = (key: keyof RubricScores, raw: string) => {
+    const n = Number(raw);
+    const clamped = clampScore(n);
+    setNote(raw.trim() !== '' && Number.isFinite(n) && n !== clamped
+      ? `Score limited to 0 to 100. You entered ${raw}, so ${clamped} is used. Inputs are first limited to 0 to 1,000,000.`
+      : '');
+    onChange({ [key]: clamped } as Partial<RubricScores>);
+  };
   const overall = band(total);
 
   return (
     <div className="panel flex flex-col gap-4 p-5 sm:p-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="font-display text-lg font-bold text-white">Dynamic Rubric Scoring Simulator</h2>
           <p className="text-xs text-gray-500">Live scorecard against official evaluation metrics.</p>
@@ -65,12 +74,12 @@ export default function RubricScorer({ scores, onChange }: Props) {
       {/* individual sliders */}
       <div className="space-y-4">
         {METRICS.map(({ key, label, weight, icon: Icon, desc }) => {
-          const val = scores[key];
+          const val = clampScore(scores[key]);
           const b = band(val);
           return (
             <div key={key} className="space-y-1.5">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex min-w-0 items-center gap-2">
                   <span className="grid h-7 w-7 place-items-center rounded-md bg-white/5 text-gray-300">
                     <Icon className="h-3.5 w-3.5" />
                   </span>
@@ -89,12 +98,19 @@ export default function RubricScorer({ scores, onChange }: Props) {
                 min={0}
                 max={100}
                 value={val}
-                onChange={(e) => onChange({ [key]: Number(e.target.value) } as Partial<RubricScores>)}
+                onChange={(e) => setScore(key, e.target.value)}
                 className="rubric-slider w-full"
                 style={{ ['--val' as string]: `${val}%` }}
                 aria-label={`${label} score`}
               />
-              <div className="flex justify-between text-[9px] uppercase tracking-wider text-gray-600">
+              <label className="flex items-center gap-2 text-xs text-gray-400">
+                {label} score (0 to 100)
+                <input type="number" inputMode="numeric" min={0} max={100} value={val}
+                  aria-label={`${label} score number`}
+                  onChange={(e) => setScore(key, e.target.value)}
+                  className="input-base !w-28" />
+              </label>
+              <div className="flex justify-between text-[11px] uppercase tracking-wider text-gray-600">
                 <span>0</span>
                 <span>50</span>
                 <span>100</span>
@@ -104,6 +120,8 @@ export default function RubricScorer({ scores, onChange }: Props) {
         })}
       </div>
 
+      {note && <p role="status" className="text-sm text-spook-amber">{note}</p>}
+      <p className="text-xs text-gray-500">Scores are limited to 0 to 100, after first limiting any typed value to 0 to 1,000,000. Try -50, 0 or 2,000,000 in a score box to see the limit explained. Zero everywhere gives a composite of 0.</p>
       {/* weighted contribution */}
       <div className="rounded-lg border border-white/10 bg-ink-900/60 p-3">
         <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-gray-500">

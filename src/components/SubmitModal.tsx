@@ -3,6 +3,7 @@ import { CheckCircle2, AlertTriangle, Printer, X, Send, PartyPopper } from 'luci
 import LogoCanvas from './LogoCanvas';
 import type { RubricScores, SubmissionForm, ThemeVariant } from '@/types';
 import { THEME_META, RULES } from '@/types';
+import { compositeScore, sanitizeScores } from '@/logic.js';
 
 interface Props {
   open: boolean;
@@ -51,7 +52,8 @@ export default function SubmitModal({ open, onClose, form, scores, activeTheme }
   }, [form, activeTheme]);
 
   const allPass = compliance.every((c) => c.pass);
-  const total = Math.round((scores.execution + scores.creativity + scores.polish + scores.social) / 4);
+  const safeScores = sanitizeScores(scores);
+  const total = compositeScore(safeScores);
 
   const handleSubmit = () => {
     setPhase('checking');
@@ -152,10 +154,10 @@ export default function SubmitModal({ open, onClose, form, scores, activeTheme }
 
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                   {[
-                    ['Execution', scores.execution],
-                    ['Creativity', scores.creativity],
-                    ['Polish', scores.polish],
-                    ['Social', scores.social],
+                    ['Execution', safeScores.execution],
+                    ['Creativity', safeScores.creativity],
+                    ['Polish', safeScores.polish],
+                    ['Social', safeScores.social],
                   ].map(([label, val]) => (
                     <div key={label as string} className="rounded-lg border border-white/10 bg-ink-900/60 p-2.5 text-center">
                       <p className="text-[10px] uppercase tracking-wider text-gray-500">{label as string}</p>

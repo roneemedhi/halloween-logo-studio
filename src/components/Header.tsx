@@ -1,6 +1,7 @@
 import { Ghost, Hand, Timer } from 'lucide-react';
 import { useCountdown } from '@/hooks';
 import { DEADLINE_ISO } from '@/types';
+import ThemeToggle from './ThemeToggle';
 
 function TimeUnit({ value, label }: { value: number; label: string }) {
   const pad = (n: number) => n.toString().padStart(2, '0');
@@ -33,11 +34,11 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-ink-900/85 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-[1500px] items-center justify-between gap-4 px-4 py-3 sm:px-6">
+      <div className="mx-auto flex max-w-[1500px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <div className="flex items-center gap-3">
           <div className="relative grid h-10 w-10 place-items-center rounded-xl bg-spook-green shadow-glow">
             <Hand className="h-5 w-5 text-ink-900" strokeWidth={2.5} />
-            <Ghost className="absolute -right-1 -top-1.5 h-4 w-4 text-neon-400 drop-shadow-[0_0_4px_rgba(168,85,247,0.8)]" />
+            <Ghost className="absolute -right-1 top-0 h-4 w-4 text-neon-400 drop-shadow-[0_0_4px_rgba(168,85,247,0.8)]" />
           </div>
           <div className="leading-tight">
             <h1 className="font-display text-sm font-bold tracking-tight text-white sm:text-base">
@@ -47,7 +48,8 @@ export default function Header() {
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <ThemeToggle />
           <span className={`chip border ${urgencyColor} hidden sm:inline-flex`}>
             <span className="h-1.5 w-1.5 rounded-full bg-current" />
             {urgency}

@@ -29,7 +29,7 @@ export const THEME_META: Record<ThemeVariant, { label: string; tag: string }> = 
 };
 
 export const DEFAULT_DESCRIPTION =
-  'The Handshake logo takeover leans into a Halloween-themed structural reinterpretation of the square green container and the bold charcoal "H" letterform. The design preserves the rigid geometry, stroke weight, and negative space of the original mark while introducing a tasteful seasonal overlay: animated neon glow mapping, subtle float motion, and cosmic twilight particulate layers. Accessibility and legibility are preserved across both light and dark backdrops at every viewport dimension, ensuring the identity remains crisp and unmistakably Handshake.';
+  'The Handshake logo takeover gives the square green container and bold charcoal H a Halloween treatment, preserving the rigid geometry, stroke weight and negative space of the original mark. Animated neon glow, a subtle float and cosmic twilight particles add the seasonal layer while legibility stays crisp on light and dark backdrops at every viewport size.';
 
 export const DEFAULT_FORM: SubmissionForm = {
   projectTitle: 'Handshake Logo Takeover: The Ectoplasmic Fusion',
